@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'>
+    <title>Map generator</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+        }
+
+        canvas {
+            --border-color: #cccccc;
+            --border-size: calc(0.05 * var(--cell-size, 20px));
+            background-image:
+                repeating-linear-gradient(
+                    #cccccc, #cccccc var(--border-size),
+                    transparent var(--border-size), transparent var(--cell-size, 20px)
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    #cccccc, #cccccc var(--border-size),
+                    transparent var(--border-size), transparent var(--cell-size, 20px)
+                );
+        }
+    </style>
+</head>
+<body>
+    <canvas id='canvas'></canvas>
+
+    <!-- <script src='./view.js'></script> -->
+    <script src='./main.js' type='module'></script>
+</body>
+</html>

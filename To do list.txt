@@ -1,0 +1,4 @@
+- Créer de l'aléatoire.
+"console.log(getRandomInt(2));
+ Expected output: 0 or 1"
+- Avoir des seeds.
