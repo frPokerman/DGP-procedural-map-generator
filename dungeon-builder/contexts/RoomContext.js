@@ -33,9 +33,9 @@ export class RoomContext extends Context
         return this.dir % 2 == 0 ? this.room.width : this.room.height;
     }
 
-    getOpenings(side = null)
+    getOpenings(side = DIRECTIONS.AUTO)
     {
-        if (side === null)
+        if (side === DIRECTIONS.AUTO)
         {
             return [].concat(...Object.values(this.openings));
         }
@@ -45,12 +45,12 @@ export class RoomContext extends Context
 
     addOpening(x, y, side)
     {
-        let room_context = new OpeningContext(this, x, y, side);
-        (this.openings[side] ??= []).push(room_context);
-        return room_context;
+        let opening_context = new OpeningContext(this, x, y, side);
+        (this.openings[side] ??= []).push(opening_context);
+        return opening_context;
     }
 
-    createOpening(part = 0.5, side = null)
+    createOpening(part = 0.5, side = DIRECTIONS.AUTO)
     {
         let x = 0;
         let y = 0;

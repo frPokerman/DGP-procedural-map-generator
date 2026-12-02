@@ -18,19 +18,23 @@ export class BaseRoom
                 context.x, context.y,
                 this.width, this.height,
                 this.color
-            )
+            );
         }
         else
         {
             paint.square(
                 context.x, context.y,
-                this.height, this.height,
+                this.height, this.width,
                 this.color
-            )
+            );
         }
     }
 
-    open(room_direction = DIRECTIONS.DEFAULT, part = 0.5, opening_direction = null)
+    open(
+        room_direction = DIRECTIONS.DEFAULT,
+        part = 0.5,
+        opening_direction = DIRECTIONS.AUTO
+    )
     {
         opening_direction ??= room_direction;
         

@@ -73,15 +73,15 @@ export class TestRender extends BaseRender
             else
             {
                 this.arrow(
-                    context.x + context.room.width / 2 - 0.5,
-                    context.y + context.room.height / 2 - 0.5,
+                    context.x + context.width / 2 - 0.5,
+                    context.y + context.height / 2 - 0.5,
                     context.dir
                 );
                 
                 this.stroke(
                     context.x, context.y,
-                    context.room.width, context.room.height,
-                    this.preview_hitbox_color
+                    context.width, context.height,
+                    this.preview_hitbox_color, this.preview_border_width
                 );
 
                 this.stroke(

@@ -5,8 +5,8 @@ export class BaseRender
         this.context = canvas.getContext('2d');
         this.unit = unit;
 
-        this.wait_for_interaction = false;
-        this.interact = null;
+        // this.wait_for_interaction = false;
+        // this.interact = null;
     }
     
     square(x, y, w, h, color = 'black')

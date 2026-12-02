@@ -1,94 +1,89 @@
 import { BaseRender } from '../render/BaseRender.js';
 import { DIRECTIONS } from '../DirectionsEnum.js';
-import { GridContext } from '../contexts/GridContext.js';
 import { RoomContext } from '../contexts/RoomContext.js';
 
 export class Grid
 {
-    constructor(width, height, cell_size, dir = DIRECTIONS.DEFAULT)
+    constructor(cell_size, width, height, default_opening = null)
     {
         this.width = width;
         this.height = height ?? width;
+        this.cell_size = cell_size;
 
-        this.context = new GridContext(cell_size, 0, 0, dir);
+        this.default_opening = default_opening ?? {
+            room_direction: DIRECTIONS.AUTO,
+            exit_side: DIRECTIONS.AUTO,
+            exit_part: 0.5,
+            enter_side: DIRECTIONS.AUTO,
+            enter_part: 0.5
+        };
+
         this.cells = [];
         this.features = [];
-        this.build_index = 0;
-        
-        this.move_next = false;
-        this.last_move_dir = null;
+        // this.binary_grid = []; // TODO: [ELIOT]
+
+        // this.build_index = 0;
     }
 
     getPaintZone(canvas, RenderType = BaseRender)
     {
-        return new RenderType(canvas, this.context.cell_size);
+        return new RenderType(canvas, this.cell_size);
     }
 
-    move(x, y)
+    place(room, x, y, dir = DIRECTIONS.DEFAULT)
     {
-        if (x?.length == 2)
-        {
-            y = x[1];
-            x = x[0];
-        }
-
-        this.context.x += x;
-        this.context.y += y;
-    }
-
-    place2(feature, dir = null)
-    {
-        dir ??= this.context.dir;
-        let room_context = new RoomContext(feature, dir);
-        this.features.push(room_context);
-
-        return room_context;
-    }
-
-    place(feature, dir = null, auto_move = true)
-    {
-        dir ??= this.context.dir;
-
-        let context = new RoomContext(feature, dir);
-        this.features.push(context);
+        let context = new RoomContext(room, dir);
         
-        if (this.move_next)
-        {
-            this.move_next = false;
+        // TODO: [ELIOT] Assert that grid is free here
+        
+        context.setPosition(x, y);
+        this.features.push(context);
 
-            if (this.last_move_dir == DIRECTIONS.LEFT)
-                this.move(-context.width, 0);
-            else if (this.last_move_dir == DIRECTIONS.TOP)
-                this.move(0, -context.height);
+        // TODO: Make a State (design pattern) from RoomContext
+        //       depending on whether or not it is connectable
+
+        const self = this;
+        function makeConnectable(context)
+        {
+            return new Proxy(context, {
+                get(target, prop, receiver)
+                {
+                    if (prop === 'connect')
+                    {
+                        return function connect(room, connection_options = null)
+                        {
+                            let room_direction = connection_options?.room_direction
+                                ?? self.default_opening.room_direction
+                                ?? context.dir;
+                            let exit_side = connection_options?.exit_side
+                                ?? self.default_opening.exit_side
+                                ?? room_direction;
+                            let enter_side = connection_options?.enter_side
+                                ?? self.default_opening.enter_side
+                                ?? DIRECTIONS.invert(exit_side);
+
+                            let new_context = context.createOpening(
+                                connection_options?.exit_part ?? self.default_opening.exit_part,
+                                exit_side
+                            ).connect(
+                                room.open(
+                                    room_direction,
+                                    connection_options?.enter_part ?? self.default_opening.enter_part,
+                                    enter_side
+                                )
+                            );
+                            self.features.push(new_context);
+                            return makeConnectable(new_context);
+                        };
+                    }
+                    else Reflect.get(target, prop, receiver);
+                }
+            });
         }
 
-        context.setPosition(this.context.x, this.context.y);
-
-        let enter = DIRECTIONS.invert(this.last_move_dir);
-        if (this.last_move_dir !== null && context.getOpenings(enter).length < 1)
-        {
-            context.createOpening(0.5, enter);
-        }
-
-        if (auto_move)
-        {
-            this.last_move_dir = dir;
-
-            if (dir == DIRECTIONS.TOP || dir == DIRECTIONS.LEFT)
-            {
-                this.move_next = true;
-            }
-            else if (dir == DIRECTIONS.RIGHT)
-            {
-                this.move(context.width, 0);
-            }
-            else if (dir == DIRECTIONS.BOTTOM)
-            {
-                this.move(0, context.width);
-            }
-        }
+        return makeConnectable(context);
     }
-
+    
     draw(paint)
     {
         for (let room_context of this.features)
@@ -97,6 +92,6 @@ export class Grid
             paint.preProcessFeature(room_context);
         }
         
-        this.build_index = this.features.length;
+        // this.build_index = this.features.length;
     }
 }
