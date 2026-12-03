@@ -1,0 +1,1 @@
+define ASSET boss_room inherit room(width = 5, height = 5, Color(255, 255, 0))
