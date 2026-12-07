@@ -5,6 +5,7 @@ import { DIRECTIONS } from './dungeon-builder/DirectionsEnum.js';
 import { TestRender } from './dungeon-builder/render/TestRender.js';
 
 import { LiveServerDiscoverer } from './discoverers/LiveServerDiscoverer.js';
+import { UComTranslator } from './ucom-parser/translators/UComTranslator.js';
 
 const CELL_SIZE = 20;
 const START_X = Math.floor((1 / 2) * window.innerWidth / CELL_SIZE);
@@ -50,5 +51,9 @@ window.addEventListener('DOMContentLoaded', function()
 });
 
 const discoverer = new LiveServerDiscoverer('/assets/');
+const translator = new UComTranslator();
+
 await discoverer.discover();
 console.log(discoverer.toString());
+
+translator.translate(discoverer.flatten()[3]).then(console.log);
