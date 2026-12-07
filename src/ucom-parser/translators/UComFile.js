@@ -1,4 +1,4 @@
-import { TokensEnum } from '../language/TokensEnum.js';
+import { Tokens } from '../language/TokensEnum.js';
 
 export class UComFile
 {
@@ -29,12 +29,19 @@ export class UComFile
 
     decide(index)
     {
-        let char = this.data[index];
-
-        if (char === 'd')
+        for (let token of Tokens.list)
         {
-            // if ()
+            if (
+                token.is_combined &&
+                this.data.slice(index, index + token.symbol.length) !== token.symbol
+            ) continue;
+            else if (this.data[index] !== this.tokens.symbol) continue;
+
+            this.tokens.push(token);
+            return token.symbol.length;
         }
+
+        return 1;
     }
 
     translate(resume = false)
@@ -42,10 +49,12 @@ export class UComFile
         if (this.data.length == 0) throw new Error('Virtual file was never filled.');
 
         let i = resume ? this.parsed_index : 0;
-        for (; i < this.data.length; i++)
+        for (; i < this.data.length;)
         {
-            this.decide(i);
+            i += this.decide(i) || 1;
         }
+
+        return this;
     }
 
     parse(context)
