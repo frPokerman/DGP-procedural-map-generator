@@ -4,9 +4,6 @@ import { MarginRoom } from './dungeon-builder/rooms/MarginRoom.js';
 import { DIRECTIONS } from './dungeon-builder/DirectionsEnum.js';
 import { TestRender } from './dungeon-builder/render/TestRender.js';
 
-import { LiveServerDiscoverer } from './discoverers/LiveServerDiscoverer.js';
-import { UComTranslator } from './ucom-parser/translators/UComTranslator.js';
-
 const CELL_SIZE = 20;
 const START_X = Math.floor((1 / 2) * window.innerWidth / CELL_SIZE);
 const START_Y = Math.floor((2 / 5) * window.innerHeight / CELL_SIZE);
@@ -49,11 +46,3 @@ window.addEventListener('DOMContentLoaded', function()
 
     grid.draw(paint);
 });
-
-const discoverer = new LiveServerDiscoverer('/assets/');
-const translator = new UComTranslator();
-
-await discoverer.discover();
-console.log(discoverer.toString());
-
-translator.translate(discoverer.flatten()[3]).then(console.log);
