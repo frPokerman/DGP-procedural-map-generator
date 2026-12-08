@@ -21,7 +21,7 @@ window.addEventListener('DOMContentLoaded', function()
     );
 
     const paint = grid.getPaintZone(canvas, TestRender);
-    paint.setExecutionMode(false);
+    //paint.setExecutionMode(false);
     paint.keep_hitbox = true;
 
     canvas.style.setProperty('--cell-size', CELL_SIZE + 'px');
@@ -42,7 +42,11 @@ window.addEventListener('DOMContentLoaded', function()
         .connect(new BaseRoom(3, 3, 'green'), { exit_part: 0, enter_part: 0.9 })
     ;
 
-    boss_context.connect(corridor, { room_direction: DIRECTIONS.BOTTOM });
+    boss_context.connect(corridor, { room_direction: DIRECTIONS.BOTTOM })
+        .connect(new BaseRoom(7, 7, 'blue'))
+    ;
 
+    boss_context.connect(main_room)
+        .connect(new BaseRoom(9, 1, 'pink'))
     grid.draw(paint);
 });
