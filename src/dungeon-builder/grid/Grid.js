@@ -32,23 +32,15 @@ export class Grid
     {
         let context = new RoomContext(room, dir);
         
-        // TODO: [ELIOT] Assert that grid is free here
+        let is_USA = this.freedom_checker(context.height, context.width, context.x, context.y);
+        
+        if(is_USA == false) throw new Error("Not USA");
         
         context.setPosition(x, y);
 
         this.features.push(context);
         
-        // TODO: Save in binary_grid
-        for (let ry = 0; ry < context.height; ry++)
-        {
-            for (let rx = 0; rx < context.width; rx++)
-            {
-                this.binary_grid[
-                    x + rx +
-                    (y + ry) * this.width
-                ] = 1;
-            }
-        }
+        this.binary_grid_value(context.height, context.width, context.x, context.y);
 
         // TODO: Make a State (design pattern) from RoomContext
         //       depending on whether or not it is connectable
@@ -84,7 +76,8 @@ export class Grid
                                 )
                             );
 
-                            // TODO: Save in binary_grid
+                            self.binary_grid_value(new_context.height, new_context.width, new_context.x, new_context.y);
+
                             self.features.push(new_context);
 
                             return makeConnectable(new_context);
@@ -98,6 +91,31 @@ export class Grid
         return makeConnectable(context);
     }
     
+    binary_grid_value (height, width, x, y)
+    {
+        for (let ry = 0; ry < height; ry++)
+        {
+            for (let rx = 0; rx < width; rx++)
+            {
+                this.binary_grid[
+                    x + rx +
+                    (y + ry) * this.width
+                ] = 1;
+            }
+        }
+    }
+
+    freedom_checker (height, width, x, y)
+    {
+        for (let ry = 0; ry < height; ry++)
+        {
+            for (let rx = 0; rx < width; rx++)
+            {
+                if(this.binary_grid [x + rx + (y + ry) * this.width] == 1) return false;
+            }
+        } return true;
+    }
+
     draw(paint)
     {
         for (let room_context of this.features)
