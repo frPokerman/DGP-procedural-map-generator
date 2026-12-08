@@ -27,17 +27,16 @@ export const Tokens = {
 
 Tokens.list = Object.values(Tokens.Enum);
 
-/*
-    // TokensEnum.LINEBREAK
-    TokensEnum.BLOCK_OPEN.closed_by = TokensEnum.BLOCK_CLOSE;
-    TokensEnum.PARAM_OPEN.closed_by = TokensEnum.PARAM_CLOSE;
-    TokensEnum.CONSTRAINT_OPEN.closed_by = TokensEnum.CONSTRAINT_CLOSE;
-    TokensEnum.COMMENT.closed_by = TokensEnum.LINEBREAK;
-    TokensEnum.ASSIGN.closed_by = TokensEnum.LINEBREAK;
-    TokensEnum.SEPARATOR.closed_by = TokensEnum.SEPARATOR;
-    // TokensEnum.ALIAS
-    TokensEnum.DEFINE.closed_by = TokensEnum.LINEBREAK;
-    // TokensEnum.INHERIT
-    // TokensEnum.ARRAY
-    TokensEnum.COMMENT_OPEN.closed_by = TokensEnum.COMMENT_CLOSE;
-*/
+Tokens.Enum.BLOCK_OPEN.closeAt(Tokens.Enum.BLOCK_CLOSE);
+Tokens.Enum.PARAM_OPEN.closeAt(Tokens.Enum.PARAM_CLOSE);
+Tokens.Enum.CONSTRAINT_OPEN.closeAt(Tokens.Enum.CONSTRAINT_CLOSE);
+
+// TODO: Make comment IGNORE ALL tokens
+Tokens.Enum.COMMENT.closeAt(Tokens.Enum.LINEBREAK);
+
+Tokens.Enum.ASSIGN.closeAt(Tokens.Enum.LINEBREAK);
+Tokens.Enum.ALIAS.closeAt(Tokens.Enum.BLOCK_OPEN, Tokens.Enum.PARAM_OPEN, Tokens.Enum.INHERIT);
+Tokens.Enum.DEFINE.closeAt(Tokens.Enum.BLOCK_CLOSE, Tokens.Enum.PARAM_CLOSE);
+Tokens.Enum.INHERIT.closeAt(Tokens.Enum.BLOCK_OPEN, Tokens.Enum.PARAM_OPEN);
+Tokens.Enum.TYPE.closeAt(Tokens.Enum.SEPARATOR, Tokens.Enum.ASSIGN);
+Tokens.Enum.COMMENT_OPEN.closeAt(Tokens.Enum.COMMENT_CLOSE);

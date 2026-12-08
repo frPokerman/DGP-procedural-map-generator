@@ -56,4 +56,7 @@ const translator = new UComTranslator();
 await discoverer.discover();
 console.log(discoverer.toString());
 
-translator.translate(discoverer.flatten()[3]).then(console.log);
+translator.translate(discoverer.flatten()[3]).then((file) => {
+    console.log(file);
+    console.log(file.node.flatten());
+});
