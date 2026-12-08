@@ -1,0 +1,26 @@
+define ASSET madtest@Mad inherit room
+{
+    width = 3
+    height = 3
+    preview_bg = Color(0, 0, 255)
+}
+
+define ASSET madtest2@Madd inherit Mad(
+    5
+)
+
+define ASSET madtest3@Med {
+    obj = {
+        a = 3
+    }
+
+    # This is a safe comment ^^
+
+    b = "Hello"
+}
+
+/*
+
+    Here be dragons!
+
+*/
