@@ -1,5 +1,3 @@
-import { TokensEnum } from '../language/TokensEnum.js';
-
 export class UComFile
 {
     constructor()
