@@ -1,8 +1,19 @@
 import { DIRECTIONS } from '../DirectionsEnum.js';
+import { OpeningContext } from '../contexts/OpeningContext.js';
 import { RoomContext } from '../contexts/RoomContext.js';
+import { BaseRender } from '../render/BaseRender.js';
 
+/**
+ * Base class for all rooms.
+ */
 export class BaseRoom
 {
+    /**
+     * Creates an instance of a basic square room.
+     * @param {number} width The horizontal size of the room, in cells.
+     * @param {number} height The vertical size of the room, in cells.
+     * @param {string} color A string representation of a color.
+     */
     constructor(width, height, color = 'black')
     {
         this.width = width;
@@ -10,6 +21,11 @@ export class BaseRoom
         this.color = color;
     }
 
+    /**
+     * Draws the room on a paint zone.
+     * @param {BaseRender} paint The painter object to use for drawing.
+     * @param {RoomContext} context The context of the room, including its position and direction.
+     */
     draw(paint, context)
     {
         if (context.dir % 2 == 1)
@@ -30,6 +46,13 @@ export class BaseRoom
         }
     }
 
+    /**
+     * Opens the room in a specified direction.
+     * @param {?number} room_direction The direction of the room.
+     * @param {number} part The portion of the room to open.
+     * @param {?number} opening_direction The direction of the opening.
+     * @returns {OpeningContext } The context of the newly created opening.
+     */
     open(
         room_direction = DIRECTIONS.DEFAULT,
         part = 0.5,

@@ -20,9 +20,7 @@ export class Grid
 
         this.cells = [];
         this.features = [];
-        // this.binary_grid = []; // TODO: [ELIOT]
-
-        // this.build_index = 0;
+        this.binary_grid = Array.from(Array(width * height).keys()).map(() => 0);
     }
 
     getPaintZone(canvas, RenderType = BaseRender)
@@ -37,7 +35,20 @@ export class Grid
         // TODO: [ELIOT] Assert that grid is free here
         
         context.setPosition(x, y);
+
         this.features.push(context);
+        
+        // TODO: Save in binary_grid
+        for (let ry = 0; ry < context.height; ry++)
+        {
+            for (let rx = 0; rx < context.width; rx++)
+            {
+                this.binary_grid[
+                    x + rx +
+                    (y + ry) * this.width
+                ] = 1;
+            }
+        }
 
         // TODO: Make a State (design pattern) from RoomContext
         //       depending on whether or not it is connectable
@@ -72,7 +83,10 @@ export class Grid
                                     enter_side
                                 )
                             );
+
+                            // TODO: Save in binary_grid
                             self.features.push(new_context);
+
                             return makeConnectable(new_context);
                         };
                     }
@@ -91,7 +105,5 @@ export class Grid
             if (!room_context.placed) continue;
             paint.preProcessFeature(room_context);
         }
-        
-        // this.build_index = this.features.length;
     }
 }
