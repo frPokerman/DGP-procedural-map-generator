@@ -1,7 +1,7 @@
 import { DIRECTIONS } from '../DirectionsEnum.js';
 import { OpeningContext } from '../contexts/OpeningContext.js';
 import { RoomContext } from '../contexts/RoomContext.js';
-import { BaseRender } from '../render/BaseRender.js';
+import { BaseRenderer } from '../renderer/BaseRenderer.js';
 
 /**
  * Base class for all rooms.

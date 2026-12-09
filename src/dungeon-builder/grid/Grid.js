@@ -1,4 +1,4 @@
-import { BaseRender } from '../render/BaseRender.js';
+import { BaseRenderer } from '../renderer/BaseRenderer.js';
 import { DIRECTIONS } from '../DirectionsEnum.js';
 import { RoomContext } from '../contexts/RoomContext.js';
 
