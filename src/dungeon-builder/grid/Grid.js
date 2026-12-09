@@ -2,14 +2,42 @@ import { BaseRender } from '../render/BaseRender.js';
 import { DIRECTIONS } from '../DirectionsEnum.js';
 import { RoomContext } from '../contexts/RoomContext.js';
 
+/**
+ * Represents a grid of cells where rooms can be placed.
+ */
 export class Grid
 {
+    /**
+     * Creates a new grid.
+     * @param {number} cell_size The size of each cell
+     * @param {number} width The width of the grid, in cells
+     * @param {number} height The height of the grid, in cells
+     * @param {Object} default_opening The default opening configuration for rooms placed automatically in the grid
+     */
     constructor(cell_size, width, height, default_opening = null)
     {
+        /**
+         * The width of the grid, in cells.
+         * @type {number}
+         */
         this.width = width;
+
+        /**
+         * The height of the grid, in cells.
+         * @type {number}
+         */
         this.height = height ?? width;
+
+        /**
+         * The size of each cell.
+         * @type {number}
+         */
         this.cell_size = cell_size;
 
+        /**
+         * The default opening configuration for rooms placed automatically in the grid.
+         * @type {Object}
+         */
         this.default_opening = default_opening ?? {
             room_direction: DIRECTIONS.AUTO,
             exit_side: DIRECTIONS.AUTO,
@@ -17,17 +45,39 @@ export class Grid
             enter_side: DIRECTIONS.AUTO,
             enter_part: 0.5
         };
-
-        this.cells = [];
+        
+        /**
+         * The features (rooms) placed in the grid.
+         * @type {RoomContext[]}
+         */
         this.features = [];
+
+        /**
+         * The binary representation of the grid, where 0 indicates an empty cell and 1 indicates an occupied cell.
+         * @type {number[]}
+         */
         this.binary_grid = Array.from(Array(width * height).keys()).map(() => 0);
     }
 
+    /**
+     * Creates a new paint zone for rendering the grid.
+     * @param {HTMLCanvasElement} canvas The canvas element to render on
+     * @param {BaseRender} RenderType The type of render to use
+     * @returns {BaseRender} A new instance of the specified render type
+     */
     getPaintZone(canvas, RenderType = BaseRender)
     {
         return new RenderType(canvas, this.cell_size);
     }
 
+    /**
+     * Places a room in the grid at the specified coordinates and direction.
+     * @param {BaseRoom} room The room to place
+     * @param {number} x The x-coordinate where the room will be placed
+     * @param {number} y The y-coordinate where the room will be placed
+     * @param {DIRECTIONS} dir The direction in which the room will face
+     * @returns {RoomContext} The context of the placed room
+     */
     place(room, x, y, dir = DIRECTIONS.DEFAULT)
     {
         let context = new RoomContext(room, dir);
@@ -44,6 +94,7 @@ export class Grid
 
         // TODO: Make a State (design pattern) from RoomContext
         //       depending on whether or not it is connectable
+        //       then update the JSDoc @returns
 
         const self = this;
         function makeConnectable(context)
@@ -91,6 +142,7 @@ export class Grid
         return makeConnectable(context);
     }
     
+    // TODO: [ELIOT] Write documentation
     binary_grid_value (height, width, x, y)
     {
         for (let ry = 0; ry < height; ry++)
@@ -105,6 +157,7 @@ export class Grid
         }
     }
 
+    // TODO: [ELIOT] Write documentation
     freedom_checker (height, width, x, y)
     {
         for (let ry = 0; ry < height; ry++)
@@ -116,6 +169,10 @@ export class Grid
         } return true;
     }
 
+    /**
+     * Draws the grid using the specified paint instance.
+     * @param {BaseRender} paint The paint instance to use for rendering
+     */
     draw(paint)
     {
         for (let room_context of this.features)

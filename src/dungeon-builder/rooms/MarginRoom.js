@@ -1,16 +1,25 @@
-import { DIRECTIONS } from '../DirectionsEnum.js';
 import { BaseRoom } from './BaseRoom.js';
 
+/**
+ * A room that has margins between its edges and its hitbox.
+ * @extends BaseRoom
+ */
 export class MarginRoom extends BaseRoom
 {
-    constructor(...args)
+    constructor(width, height, color = 'black')
     {
-        super(...args);
+        super(width, height, color);
 
         this.vertical_margin = 0;
         this.horizontal_margin = 0;
     }
 
+    /**
+     * Sets the space between the room's edges and its hitbox.
+     * @param {number} horizontal Size of space between the room horizontal edges and its hitbox.
+     * @param {number} vertical Size of space between the room vertical edges and its hitbox.
+     * @returns {MarginRoom} The room instance for chaining.
+     */
     setMargins(horizontal = 0, vertical = 0)
     {
         this.vertical_margin = vertical;

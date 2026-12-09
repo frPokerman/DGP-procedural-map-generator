@@ -21,7 +21,7 @@ window.addEventListener('DOMContentLoaded', function()
     );
 
     const paint = grid.getPaintZone(canvas, TestRender);
-    //paint.setExecutionMode(false);
+    paint.setExecutionMode(false);
     paint.keep_hitbox = true;
 
     canvas.style.setProperty('--cell-size', CELL_SIZE + 'px');

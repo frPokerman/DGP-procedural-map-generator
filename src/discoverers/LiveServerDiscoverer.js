@@ -1,5 +1,9 @@
 import { AssetsDiscoverer } from './AssetsDiscoverer.js';
 
+/**
+ * Discoverer for assets served by Visual Studio Code Live Server extension.
+ * @extends AssetsDiscoverer
+ */
 export class LiveServerDiscoverer extends AssetsDiscoverer
 {
     async discover()

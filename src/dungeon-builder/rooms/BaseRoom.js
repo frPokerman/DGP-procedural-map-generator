@@ -47,10 +47,10 @@ export class BaseRoom
     }
 
     /**
-     * Opens the room in a specified direction.
+     * Create a context of the room, rotate, and open it.
      * @param {?number} room_direction The direction of the room.
      * @param {number} part The portion of the room to open.
-     * @param {?number} opening_direction The direction of the opening.
+     * @param {?number} opening_direction The room side of the opening.
      * @returns {OpeningContext } The context of the newly created opening.
      */
     open(
