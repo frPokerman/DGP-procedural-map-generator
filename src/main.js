@@ -1,8 +1,7 @@
 import { BaseRoom } from './dungeon-builder/rooms/BaseRoom.js';
 import { Grid } from './dungeon-builder/grid/Grid.js';
-import { MarginRoom } from './dungeon-builder/rooms/MarginRoom.js';
 import { DIRECTIONS } from './dungeon-builder/DirectionsEnum.js';
-import { TestRender } from './dungeon-builder/render/TestRender.js';
+import { TestRenderer } from './dungeon-builder/renderer/TestRenderer.js';
 
 const CELL_SIZE = 20;
 const START_X = Math.floor((1 / 2) * window.innerWidth / CELL_SIZE);
@@ -20,16 +19,17 @@ window.addEventListener('DOMContentLoaded', function()
         Math.floor(window.innerHeight / CELL_SIZE)
     );
 
-    const paint = grid.getPaintZone(canvas, TestRender);
-    paint.setExecutionMode(false);
+    const paint = grid.getPaintZone(canvas, TestRenderer);
     paint.keep_hitbox = true;
+    // Commente pour enlever le mode pas-à-pas
+    paint.setExecutionMode(false);
 
     canvas.style.setProperty('--cell-size', CELL_SIZE + 'px');
     canvas.width = grid.width * CELL_SIZE;
     canvas.height = grid.height * CELL_SIZE;
 
     let main_room = new BaseRoom(3, 3, 'blue');
-    let corridor = new MarginRoom(3, 3, 'grey').setMargins(0, 1);
+    let corridor = new BaseRoom(3, 1, 'grey');
     let boss_room = new BaseRoom(5, 5, 'yellow');
 
     let boss_context = grid.place(main_room, START_X, START_Y)
@@ -48,5 +48,7 @@ window.addEventListener('DOMContentLoaded', function()
 
     boss_context.connect(main_room)
         .connect(new BaseRoom(9, 1, 'pink'))
+    ;
+
     grid.draw(paint);
 });
