@@ -10,6 +10,8 @@ export class Token extends NodeBuffer
         
         this.nodes = [];
         this.opens_node = NodeType !== Node;
+
+        this.is_comment = false;
     }
 
     closeAt(...tokens)

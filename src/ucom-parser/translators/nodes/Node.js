@@ -11,6 +11,11 @@ export class Node extends NodeComponent
         this.endings = endings;
     }
 
+    doIgnore(token)
+    {
+        return false;
+    }
+
     add(...components)
     {
         return this.components[
