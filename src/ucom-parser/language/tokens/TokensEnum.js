@@ -1,3 +1,4 @@
+import { CommentNode } from '../../translators/nodes/CommentNode.js';
 import { Token } from './Token.js';
 
 export const Tokens = {
@@ -10,7 +11,7 @@ export const Tokens = {
         PARAM_CLOSE: new Token(')'),
         CONSTRAINT_OPEN: new Token('<'),
         CONSTRAINT_CLOSE: new Token('>'),
-        COMMENT: new Token('#'),
+        COMMENT: new Token('#', CommentNode),
         ASSIGN: new Token('='),
         SEPARATOR: new Token(','),
         ALIAS: new Token('@'),
@@ -20,7 +21,7 @@ export const Tokens = {
         INHERIT: new Token('inherit'),
         TYPE: new Token('is'),
         ARRAY: new Token('[]'),
-        COMMENT_OPEN: new Token('/*'),
+        COMMENT_OPEN: new Token('/*', CommentNode),
         COMMENT_CLOSE: new Token('*/')
     }
 };

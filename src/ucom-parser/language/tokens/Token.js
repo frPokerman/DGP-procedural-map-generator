@@ -3,12 +3,13 @@ import { NodeBuffer } from '../../translators/node-components/NodeBuffer.js';
 
 export class Token extends NodeBuffer
 {
-    constructor(symbol, opens_node = false)
+    constructor(symbol, NodeType = Node)
     {
         super(symbol);
-        this.opens_node = opens_node;
-
+        this.NodeType = NodeType;
+        
         this.nodes = [];
+        this.opens_node = NodeType !== Node;
     }
 
     closeAt(...tokens)
@@ -35,7 +36,7 @@ export class Token extends NodeBuffer
     {
         if (!this.opens_node || this.nodes.length < 1) return null;
 
-        let primary = new Node(this.nodes[0]);
+        let primary = new this.NodeType(this.nodes[0]);
         let node = primary;
         for (let endings of this.nodes.slice(1))
         {
