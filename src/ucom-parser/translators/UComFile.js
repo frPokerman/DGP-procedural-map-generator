@@ -1,6 +1,6 @@
 import { IFillableStream } from './IFillableStream.js';
 import { Tokens } from '../language/tokens/TokensEnum.js';
-import { Node } from './Node.js';
+import { Node } from './nodes/Node.js';
 
 export class UComFile extends IFillableStream
 {

@@ -1,5 +1,5 @@
-import { NodeBuffer } from './NodeBuffer.js';
-import { NodeComponent } from './NodeComponent.js';
+import { NodeBuffer } from '../node-components/NodeBuffer.js';
+import { NodeComponent } from '../node-components/NodeComponent.js';
 
 export class Node extends NodeComponent
 {

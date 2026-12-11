@@ -1,5 +1,5 @@
-import { Node } from '../../translators/Node.js';
-import { NodeBuffer } from '../../translators/NodeBuffer.js';
+import { Node } from '../../translators/nodes/Node.js';
+import { NodeBuffer } from '../../translators/node-components/NodeBuffer.js';
 
 export class Token extends NodeBuffer
 {
