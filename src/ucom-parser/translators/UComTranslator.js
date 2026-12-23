@@ -1,7 +1,4 @@
 import { ObjectRepository } from './ObjectRepository.js';
-import { UComAsset } from '../language/objects/UComAsset.js';
-import { UComPrototype } from '../language/objects/UComPrototype.js';
-import { UComConstant } from '../language/objects/UComConstant.js';
 import { UComFile } from './UComFile.js';
 
 export class UComTranslator

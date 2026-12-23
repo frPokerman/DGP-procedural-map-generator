@@ -1,4 +1,4 @@
-import { TextComponent } from '../../translators/node-components/TextComponent.js';
+import { TextComponent } from '../../translators/components/TextComponent.js';
 import { Token } from './Token.js';
 
 export class WrapperToken extends Token

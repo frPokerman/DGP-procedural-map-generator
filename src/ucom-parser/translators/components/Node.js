@@ -1,6 +1,6 @@
-import { NodeComponent } from '../node-components/NodeComponent.js';
+import { BaseComponent } from '../components/BaseComponent.js';
 
-export class Node extends NodeComponent
+export class Node extends BaseComponent
 {
     constructor()
     {

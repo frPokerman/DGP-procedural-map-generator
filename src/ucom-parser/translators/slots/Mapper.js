@@ -1,4 +1,4 @@
-import { Slot } from './Slot.js';
+import { TokenSlot } from './TokenSlot.js';
 
 export const MAP_PATTERN = {
     REPEAT          : 0,
@@ -6,11 +6,11 @@ export const MAP_PATTERN = {
     //   is a multiple of number of types.
     // Or expect non-predictable distribution.
     PROPORTIONATE   : 1,
-    SPREAD_FIRST    : 2,
-    SPREAD_LAST     : 3
+    COLLATE_FIRST    : 2,
+    COLLATE_LAST     : 3
 };
 
-export class NodeMapper extends Slot
+export class Mapper extends TokenSlot
 {
     constructor(tokens, node_types, mode = MAP_PATTERN.REPEAT)
     {
@@ -32,6 +32,7 @@ export class NodeMapper extends Slot
                 }
                 
                 break;
+            // TODO: Make this mode more predictable
             case MAP_PATTERN.PROPORTIONATE:
                 let cap = tokens.length / node_types.length;
                 for (i = 0; i < tokens.length; i++)
@@ -40,7 +41,7 @@ export class NodeMapper extends Slot
                 }
                 
                 break;
-            case MAP_PATTERN.SPREAD_FIRST:
+            case MAP_PATTERN.COLLATE_FIRST:
                 i = 0;
                 for (; i <= tokens.length - node_types.length; i++)
                 {
@@ -52,7 +53,7 @@ export class NodeMapper extends Slot
                 }
                 
                 break;
-            case MAP_PATTERN.SPREAD_LAST:
+            case MAP_PATTERN.COLLATE_LAST:
                 i = 0;
                 for (; i < node_types.length; i++)
                 {

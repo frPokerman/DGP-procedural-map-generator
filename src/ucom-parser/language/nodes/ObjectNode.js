@@ -1,5 +1,5 @@
 import { Tokens } from '../../language/tokens/TokensEnum.js';
-import { Node } from './Node.js';
+import { Node } from '../../translators/components/Node.js';
 import { PropertyNode } from './PropertyNode.js';
 
 export class ObjectNode extends Node

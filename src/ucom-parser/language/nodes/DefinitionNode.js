@@ -1,5 +1,5 @@
 import { Tokens } from '../../language/tokens/TokensEnum.js';
-import { NodeMapper } from '../node-matches/NodeMapper.js';
+import { Mapper } from '../slots/Mapper.js';
 import { BufferNode } from './BufferNode.js';
 import { IndexedNode } from './IndexedNode.js';
 import { ObjectNode } from './ObjectNode.js';
@@ -8,9 +8,9 @@ import { OrderedObjectNode } from './OrderedObjectNode.js';
 export class DefinitionNode extends IndexedNode
 {
     static slots = {
-        'alias': new NodeMapper([ Tokens.Enum.ALIAS ], [ BufferNode.prepare(1) ]),
-        'inherit': new NodeMapper([ Tokens.Enum.INHERIT ], [ BufferNode.prepare(1) ]),
-        'body': new NodeMapper(
+        'alias': new Mapper([ Tokens.Enum.ALIAS ], [ BufferNode.prepare(1) ]),
+        'inherit': new Mapper([ Tokens.Enum.INHERIT ], [ BufferNode.prepare(1) ]),
+        'body': new Mapper(
             [ Tokens.Enum.BLOCK_OPEN    , Tokens.Enum.PARAM_OPEN ],
             [ ObjectNode.prepare()      , OrderedObjectNode.prepare() ]
         )

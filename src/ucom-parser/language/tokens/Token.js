@@ -1,4 +1,4 @@
-import { TextComponent } from '../../translators/node-components/TextComponent.js';
+import { TextComponent } from '../../translators/components/TextComponent.js';
 
 export class Token extends TextComponent
 {

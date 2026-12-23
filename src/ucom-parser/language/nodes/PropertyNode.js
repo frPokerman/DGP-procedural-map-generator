@@ -1,6 +1,6 @@
 import { Tokens } from '../../language/tokens/TokensEnum.js';
-import { NodeMapper } from '../node-matches/NodeMapper.js';
-import { TextSlot } from '../node-matches/TextSlot.js';
+import { Mapper } from '../slots/Mapper.js';
+import { TextSlot } from '../slots/TextSlot.js';
 import { ExpressionNode } from './ExpressionNode.js';
 import { IndexedNode } from './IndexedNode.js';
 import { OrderedObjectNode } from './OrderedObjectNode.js';
@@ -9,7 +9,7 @@ export class PropertyNode extends IndexedNode
 {
     static slots = {
         'name': new TextSlot(),
-        'parameters': new NodeMapper([ Tokens.Enum.PARAM_OPEN ], [ OrderedObjectNode.prepare() ]),
-        'expression': new NodeMapper([ Tokens.Enum.ASSIGN ], [ ExpressionNode.prepare() ])
+        'parameters': new Mapper([ Tokens.Enum.PARAM_OPEN ], [ OrderedObjectNode.prepare() ]),
+        'expression': new Mapper([ Tokens.Enum.ASSIGN ], [ ExpressionNode.prepare() ])
     };
 }

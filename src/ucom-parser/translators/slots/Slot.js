@@ -1,13 +1,8 @@
 export class Slot
 {
-    constructor(...tokens)
-    {
-        this.tokens = tokens;
-    }
-
     match(token)
     {
-        return this.tokens.includes(token);
+        return false;
     }
 
     map(token)

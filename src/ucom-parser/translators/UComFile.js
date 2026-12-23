@@ -1,7 +1,7 @@
 import { IFillableStream } from './IFillableStream.js';
 import { Tokens } from '../language/tokens/TokensEnum.js';
-import { FileNode } from './nodes/FileNode.js';
-import { TextComponent } from './node-components/TextComponent.js';
+import { FileNode } from '../language/nodes/FileNode.js';
+import { TextComponent } from './components/TextComponent.js';
 
 export class UComFile extends IFillableStream
 {

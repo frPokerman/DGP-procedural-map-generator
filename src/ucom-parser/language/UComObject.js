@@ -1,20 +1,11 @@
 export class UComObject
 {
-    constructor(identifier, data, parent_object)
+    constructor(symbol, name, data, parent_object)
     {
         // Name that refers to this object
-        this.symbol = '';
+        this.symbol = symbol;
         // Name of the file
-        this.name = '';
-        
-        if (identifier.includes('@'))
-        {
-            [ this.name, this.symbol ] = identifier.split('@', 2);
-        }
-        else
-        {
-            this.symbol = this.name = identifier;
-        }
+        this.name = name;
 
         this.keys = Object.keys(data);
         this.properties = data;

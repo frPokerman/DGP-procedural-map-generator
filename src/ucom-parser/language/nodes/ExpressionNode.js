@@ -1,14 +1,14 @@
 import { Tokens } from '../../language/tokens/TokensEnum.js';
 import { Types } from '../../language/UComTypes.js';
-import { NodeMapper } from '../node-matches/NodeMapper.js';
+import { Mapper } from '../slots/Mapper.js';
 import { BufferNode } from './BufferNode.js';
-import { Node } from './Node.js';
+import { Node } from '../../translators/components/Node.js';
 import { ObjectNode } from './ObjectNode.js';
 import { OrderedObjectNode } from './OrderedObjectNode.js';
 
 export class ExpressionNode extends Node
 {
-    static mapper = new NodeMapper(
+    static mapper = new Mapper(
         [ Tokens.Enum.BLOCK_OPEN,   Tokens.Enum.PARAM_OPEN,         Tokens.Enum.QUOTE           ],
         [ ObjectNode.prepare(),     OrderedObjectNode.prepare(),    new BufferNode.prepare(1)   ]
     );

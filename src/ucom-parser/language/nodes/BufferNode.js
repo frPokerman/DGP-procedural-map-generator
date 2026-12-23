@@ -1,4 +1,4 @@
-import { Node } from './Node.js';
+import { Node } from '../../translators/components/Node.js';
 
 export class BufferNode extends Node
 {
