@@ -1,11 +1,14 @@
-import { Token } from './Token.js';
+import { WrapperToken } from './WrapperToken.js';
 
-export class CommentToken extends Token
+export class CommentToken extends WrapperToken
 {
     constructor(symbol, ending)
     {
-        super(symbol);
-        this.is_comment = true;
-        this.ending = ending;
+        super(symbol, ending);
+    }
+
+    tokenize(data)
+    {
+        return [];
     }
 }

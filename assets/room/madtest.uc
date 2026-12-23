@@ -5,7 +5,7 @@ define ASSET madtest@Mad inherit room
     preview_bg = Color(0, 0, 255)
 }
 
-define ASSET madtest2@Madd inherit Mad(
+define ASSET madtest2@Madis inherit Mad(
     5
 )
 

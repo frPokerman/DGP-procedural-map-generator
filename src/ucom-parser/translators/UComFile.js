@@ -1,7 +1,7 @@
 import { IFillableStream } from './IFillableStream.js';
 import { Tokens } from '../language/tokens/TokensEnum.js';
-import { Node } from './nodes/Node.js';
-import { NodeBuffer } from './node-components/NodeBuffer.js';
+import { FileNode } from './nodes/FileNode.js';
+import { TextComponent } from './node-components/TextComponent.js';
 
 export class UComFile extends IFillableStream
 {
@@ -12,13 +12,15 @@ export class UComFile extends IFillableStream
         this.translated = false;
         this.parsed = false;
         
-        this.node = new Node();
+        this.node = new FileNode();
         this.stack = [];
         this.tokens = [];
         this.dependencies = [];
         
         this.token_start = 0;
         this.token_end = 0;
+
+        this.openNode(this.node.open());
     }
 
     get deepest_node()
@@ -28,22 +30,11 @@ export class UComFile extends IFillableStream
 
     changeToken(index)
     {
-        let text = this.data.slice(this.token_end, index);
-        if (text.trim().length == 0) return;
-
-        this.tokens.push(new NodeBuffer(text));
-
-        // this.deepest_node.fill(
-        //     this.data.slice(this.token_start, index).trim()
-        // );
-    }
-
-    closeNode()
-    {
-        if (this.stack.length < 1) return;
+        if (text.length == 0) return;
         
-        let node = this.stack.pop();
-        this.deepest_node.add(node);
+        this.tokens.push(
+            ...text.split(' ').map((word) => new TextComponent(word.trim()))
+        );
     }
 
     decide(index)
@@ -54,34 +45,23 @@ export class UComFile extends IFillableStream
         {
             if (this.data.slice(index, index + token.length) !== token.text) continue;
 
-            // if (this.deepest_node.doIgnore(token)) return token.length;
-
-            this.changeToken(index);
-
-            // while (this.deepest_node.endings?.includes(token) && this.stack.length >= 1)
-            // {
-            //     this.closeNode();
-            // }
-
-            this.token_end = index + token.length;
+            this.tokens.push(
+                ...token.tokenize(this.data.slice(this.token_end, index))
+            );
             
-            if (token.is_comment)
-            {
-                let comment_end = this.data.indexOf(token.ending, this.token_end);
-                if (comment_end < 0) return this.data.length;
+            this.token_end = index + token.length;
 
-                this.token_end = comment_end;
-                return comment_end - index;
+            let token_state = token.openToken();
+
+            while (!token_state.next(this.data[this.token_end]).done)
+            {
+                this.token_end++;
+                if (this.token_end >= this.data.length) break;
             }
             
             this.tokens.push(token);
-
-            // this.token_start = index + token.length;
-
-            // if (token.opens_node) this.stack.push(token.openNode());
-            // this.deepest_node.add(token);
             
-            return token.length;
+            return this.token_end - index;
         }
 
         return 1;
@@ -96,12 +76,35 @@ export class UComFile extends IFillableStream
             i += this.decide(i) || 1;
         }
 
-        return this;
+        this.translated = true;
     }
 
-    parse(context)
+    openNode(node)
     {
-        // Assert that tokens is not empty
-        // And that every dependencies are in context
+        if (node === null) return;
+
+        this.stack.push(node);
+        this.openNode(node.open());
+    }
+
+    closeNode()
+    {
+        // if (this.stack.length < 1) return;
+        this.stack.pop();
+    }
+
+    parse(dependencies)
+    {
+        // TODO: Check that every dependencies are given
+
+        if (!this.translated) this.translate();
+        
+        for (let token of this.tokens)
+        {
+            this.openNode(this.deepest_node.add(token));
+
+            while (this.deepest_node.closed && this.stack.length > 0)
+                this.closeNode();
+        }
     }
 }

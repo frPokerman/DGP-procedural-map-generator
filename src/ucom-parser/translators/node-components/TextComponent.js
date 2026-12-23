@@ -1,12 +1,13 @@
 import { NodeComponent } from './NodeComponent.js';
 
-export class NodeBuffer extends NodeComponent
+export class TextComponent extends NodeComponent
 {
     constructor(text)
     {
         super();
         
         this.text = text;
+        this.is_raw_text = true;
     }
 
     get length()

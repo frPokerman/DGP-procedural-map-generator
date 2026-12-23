@@ -1,52 +1,69 @@
-import { NodeBuffer } from '../node-components/NodeBuffer.js';
 import { NodeComponent } from '../node-components/NodeComponent.js';
 
 export class Node extends NodeComponent
 {
-    constructor(endings)
+    constructor()
     {
         super();
-
+        
         this.components = [];
-        this.endings = endings;
+        this.syntax_index = 0;
+        this.closed = false;
     }
 
-    doIgnore(token)
+    raiseSyntaxError(token)
     {
-        return false;
+        throw new Error('Syntax error: Unexpected token ' + token.text + '');
     }
 
-    add(...components)
+    add(token)
     {
-        return this.components[
-            this.components.push(...components)
-         - 1];
+        this.addComponent(token);
+        return null;
     }
 
-    fill(text)
+    addComponent(component, increment = 1)
     {
-        if ((text = text.trim()).length < 1) return;
+        this.components.push(component);
+        this.syntax_index += increment;
+        return component;
+    }
 
-        this.add(...text.split(' ').map((word) => new NodeBuffer(word)));
+    open()
+    {
+        return null;
+    }
+
+    close()
+    {
+        this.closed = true;
+    }
+
+    static prepare()
+    {
+        return () => new this();
     }
 
     flatten()
     {
         function loop(components, indent = 0)
         {
-            let string = '';
-            for (let component of components)
+            var string = '';
+            Object.entries(components).forEach((entry) =>
             {
-                if (component.text?.trim().length)
+                let [ key, component ] = entry;
+                if (component.text)
                 {
-                    string += ' '.repeat(indent * 2) + '- ' + component.text + '\n';
+                    if (!component.text?.trim().length) return;
+
+                    string += ' '.repeat(indent * 2) + '- ' + key + ': ' + component.text + '\n';
                 }
-                else if (component.components?.length)
+                else if (Object.values(component.components).length)
                 {
-                    string += ' '.repeat(indent * 2) + (indent + 1) + '/\n';
+                    string += ' '.repeat(indent * 2) + key + '/\n';
                     string += loop(component.components, indent + 1);
                 }
-            }
+            });
 
             return string;
         }

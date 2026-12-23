@@ -21,7 +21,18 @@ export class UComTranslator
         data ??= await fetch(file).then((res) => res.text());
         vf.fill(data);
 
-        return vf.translate();
+        // vf.translate();
+        try
+        {
+            vf.parse();
+        
+        }
+        catch (error)
+        {
+            console.warn(error);
+        }
+
+        return vf;
     }
 
     bulkTranslate(files)
