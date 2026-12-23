@@ -25,7 +25,7 @@ export const Tokens = {
         // Wrapper tokens
         COMMENT: new CommentToken('#', '\n'),
         COMMENT_OPEN: new CommentToken('/*', '*/'),
-        QUOTE: WrapperToken('"', '"')
+        QUOTE: new WrapperToken('"', '"')
     },
     list: []
 };

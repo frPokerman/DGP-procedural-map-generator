@@ -4,6 +4,8 @@ export class TokenSlot extends Slot
 {
     constructor(...tokens)
     {
+        super();
+        
         this.tokens = tokens;
     }
 

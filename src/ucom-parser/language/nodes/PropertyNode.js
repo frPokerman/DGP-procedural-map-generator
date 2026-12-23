@@ -1,6 +1,6 @@
 import { Tokens } from '../../language/tokens/TokensEnum.js';
-import { Mapper } from '../slots/Mapper.js';
-import { TextSlot } from '../slots/TextSlot.js';
+import { Mapper } from '../../translators/slots/Mapper.js';
+import { TextSlot } from '../../translators/slots/TextSlot.js';
 import { ExpressionNode } from './ExpressionNode.js';
 import { IndexedNode } from './IndexedNode.js';
 import { OrderedObjectNode } from './OrderedObjectNode.js';

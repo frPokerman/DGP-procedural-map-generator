@@ -1,5 +1,5 @@
 import { Tokens } from '../../language/tokens/TokensEnum.js';
-import { Mapper } from '../slots/Mapper.js';
+import { Mapper } from '../../translators/slots/Mapper.js';
 import { BufferNode } from './BufferNode.js';
 import { IndexedNode } from './IndexedNode.js';
 import { ObjectNode } from './ObjectNode.js';
@@ -25,6 +25,6 @@ export class DefinitionNode extends IndexedNode
     {
         if (token === Tokens.Enum.LINEBREAK) return null;
         
-        return super(token);
+        return super.add(token);
     }
 }
