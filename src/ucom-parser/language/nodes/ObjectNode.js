@@ -4,11 +4,6 @@ import { PropertyNode } from './PropertyNode.js';
 
 export class ObjectNode extends Node
 {
-    open()
-    {
-        return this.addComponent(new PropertyNode());
-    }
-
     add(token)
     {
         if (token === Tokens.Enum.LINEBREAK) return null;
