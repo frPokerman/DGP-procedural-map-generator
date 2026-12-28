@@ -48,30 +48,11 @@ export class Node extends BaseComponent
         return () => new this();
     }
 
-    flatten()
+    toString()
     {
-        function loop(components, indent = 0)
-        {
-            var string = '';
-            Object.entries(components).forEach((entry) =>
-            {
-                let [ key, component ] = entry;
-                if (component.text)
-                {
-                    if (!component.text?.trim().length) return;
-
-                    string += ' '.repeat(indent * 2) + '- ' + key + ': ' + component.text + '\n';
-                }
-                else if (Object.values(component.components).length)
-                {
-                    string += ' '.repeat(indent * 2) + key + '/\n';
-                    string += loop(component.components, indent + 1);
-                }
-            });
-
-            return string;
-        }
-
-        return loop(this.components);
+        return this.constructor.name + '/\n'
+            + Object.entries(this.components).map(
+                (entry) => entry[0] + ': ' + entry[1].toString().replaceAll('\n', '\n  ')
+            ).filter((c) => c?.trim().length).join('\n');
     }
 }

@@ -24,4 +24,10 @@ export class BufferNode extends Node
     {
         return () => new this(size);
     }
+
+    toString()
+    {
+        return this.constructor.name + '(' + this.size + ') "'
+            + this.components.join(' ') + '"';
+    }
 }
