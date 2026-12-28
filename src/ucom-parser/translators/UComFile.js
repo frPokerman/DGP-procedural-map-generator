@@ -17,7 +17,6 @@ export class UComFile extends IFillableStream
         this.tokens = [];
         this.dependencies = [];
         
-        this.token_start = 0;
         this.token_end = 0;
 
         this.openNode(this.node.open());
@@ -26,15 +25,6 @@ export class UComFile extends IFillableStream
     get deepest_node()
     {
         return this.stack.length == 0 ? this.node : this.stack[this.stack.length - 1];
-    }
-
-    changeToken(index)
-    {
-        if (text.length == 0) return;
-        
-        this.tokens.push(
-            ...text.split(' ').map((word) => new TextComponent(word.trim()))
-        );
     }
 
     decide(index)
@@ -46,20 +36,30 @@ export class UComFile extends IFillableStream
             if (this.data.slice(index, index + token.length) !== token.text) continue;
 
             this.tokens.push(
-                ...token.tokenize(this.data.slice(this.token_end, index))
+                ...TextComponent.createComponents(this.data.slice(this.token_end, index))
             );
             
             this.token_end = index + token.length;
 
-            let token_state = token.openToken();
-
-            while (!token_state.next(this.data[this.token_end]).done)
-            {
-                this.token_end++;
-                if (this.token_end >= this.data.length) break;
-            }
+            let token_reader = token.readContent();
             
-            this.tokens.push(token);
+            let content = { value: { step: 0 } };
+            while (!content.done)
+            {
+                content = token_reader.next(this.data[this.token_end + content.value.step]);
+
+                if (!content.done && this.token_end + content.value.step >= this.data.length)
+                    throw new Error('Token ' + token + ' was never closed.');
+            }
+
+            this.token_end += content.value.step;
+
+            if (!token.ignore_me) this.tokens.push(token);
+
+            if (content.value.text)
+            {
+                this.tokens.push(...token.tokenize(content.value.text));
+            }
             
             return this.token_end - index;
         }
@@ -76,6 +76,8 @@ export class UComFile extends IFillableStream
             i += this.decide(i) || 1;
         }
 
+        // TODO: Includes leading text (token_end -> data.length)
+
         this.translated = true;
     }
 
@@ -89,7 +91,6 @@ export class UComFile extends IFillableStream
 
     closeNode()
     {
-        // if (this.stack.length < 1) return;
         this.stack.pop();
     }
 

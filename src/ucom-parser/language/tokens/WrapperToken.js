@@ -3,11 +3,14 @@ import { Token } from './Token.js';
 
 export class WrapperToken extends Token
 {
-    constructor(symbol, ending)
+    constructor(symbol, ending, ignore_ending = true)
     {
         super(symbol);
 
         this.ending = ending;
+        // True if the ending must NOT be parsed as a Token / TextComponent.
+        // In both cases, the ending is not included in the text returned by readContent().
+        this.ignore_ending = ignore_ending;
     }
 
     tokenize(data)
@@ -15,18 +18,33 @@ export class WrapperToken extends Token
         return [ new TextComponent(data.trim()) ];
     }
     
-    *openToken()
+    // TODO: Make a custom generator
+    *readContent()
     {
-        let content = '';
+        let selection = '';
+        let text = '';
         var c;
-        while (content !== this.ending)
+
+        while (selection !== this.ending)
         {
-            c = yield;
-            content = this.ending.startsWith(content + c)
-                ? content + c
-                : c;
+            c = yield {
+                step: text.length + selection.length, text
+            };
+
+            if (this.ending.startsWith(selection + c))
+            {
+                selection += c;
+            }
+            else
+            {
+                text += selection + c;
+                selection = '';
+            }
         }
 
-        yield;
+        return {
+            text,
+            step: text.length + (this.ignore_ending ? selection.length : 0)
+        };
     }
 }

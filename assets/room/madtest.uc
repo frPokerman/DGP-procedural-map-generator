@@ -5,22 +5,20 @@ define ASSET madtest@Mad inherit room
     preview_bg = Color(0, 0, 255)
 }
 
-define ASSET madtest2@Madis inherit Mad(
+/*
+
+    Here be dragons!
+
+*/ define ASSET madtest2@Madis inherit Mad(
     5
 )
 
 define ASSET madtest3@Med {
     obj = {
-        a = 3
+        a = 3 # This is a safe comment ^^
     }
 
-    # This is a safe comment ^^
-
-    b = "Hello"
+    b = "Hello is @world"
+    c = ""
+    # There should be 2 linefeeds \n
 }
-
-/*
-
-    Here be dragons!
-
-*/

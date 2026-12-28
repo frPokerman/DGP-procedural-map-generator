@@ -23,7 +23,7 @@ export const Tokens = {
         ARRAY: new Token('[]'),
 
         // Wrapper tokens
-        COMMENT: new CommentToken('#', '\n'),
+        COMMENT: new CommentToken('#', '\n', false),
         COMMENT_OPEN: new CommentToken('/*', '*/'),
         QUOTE: new WrapperToken('"', '"')
     },

@@ -7,15 +7,19 @@ export class Token extends TextComponent
         super(symbol);
         
         this.is_raw_text = false;
+        this.ignore_me = false;
     }
     
     tokenize(data)
     {
-        return data.trim().split(' ').map((word) => new TextComponent(word.trim()));
+        return TextComponent.createComponents(data);
     }
     
-    *openToken()
+    *readContent()
     {
-        
+        return {
+            step: 0,
+            text: ''
+        };
     }
 }
