@@ -52,7 +52,7 @@ export class Node extends BaseComponent
     {
         return this.constructor.name + '/\n'
             + Object.entries(this.components).map(
-                (entry) => entry[0] + ': ' + entry[1].toString().replaceAll('\n', '\n  ')
+                (entry) => entry[0] + ': ' + (entry[1]?.toString().replaceAll('\n', '\n  ') ?? 'null')
             ).filter((c) => c?.trim().length).join('\n');
     }
 }
