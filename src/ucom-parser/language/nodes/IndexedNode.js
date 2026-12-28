@@ -15,6 +15,16 @@ export class IndexedNode extends Node
         this.components = Object.fromEntries(this.keys.map((key) => [ key, null ]));
     }
 
+    raiseSyntaxError(token, key = null)
+    {
+        key ??= this.keys[this.syntax_index];
+        throw new Error(
+            'Syntax error: Unexpected token ' + token
+            + ' for ' + this.constructor.name
+            + ':' + key
+        );
+    }
+
     add(token)
     {
         if (this.syntax_index >= this.size) this.raiseSyntaxError(token);

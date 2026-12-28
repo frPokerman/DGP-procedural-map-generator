@@ -13,7 +13,11 @@ export class Node extends BaseComponent
 
     raiseSyntaxError(token)
     {
-        throw new Error('Syntax error: Unexpected token ' + token.text + '');
+        throw new Error(
+            'Syntax error: Unexpected token ' + token
+            + ' for ' + this.constructor.name
+            + ':' + this.syntax_index
+        );
     }
 
     add(token)
