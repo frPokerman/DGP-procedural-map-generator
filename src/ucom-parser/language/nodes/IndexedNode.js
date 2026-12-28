@@ -36,7 +36,9 @@ export class IndexedNode extends Node
             if (new_node === null) continue;
             
             if (i == this.size - 1) this.close();
-            return this.setComponent(this.keys[i], new_node);
+            
+            this.setComponent(this.keys[i], new_node);
+            return new_node.open ? new_node : null;
         }
 
         this.raiseSyntaxError(token);
@@ -53,7 +55,7 @@ export class IndexedNode extends Node
     setComponent(key, component, update_index = true)
     {
         this.components[key] = component;
-        if (update_index) this.syntax_index = this.keys.indexOf(key);
+        if (update_index) this.syntax_index = this.keys.indexOf(key) + 1;
 
         return component;
     }

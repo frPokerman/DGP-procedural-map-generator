@@ -22,6 +22,7 @@ export class UComFile extends IFillableStream
         this.openNode(this.node.open());
     }
 
+    // TODO: Remove UComFile.stack and seek deepest_node throughout Node.active_node
     get deepest_node()
     {
         return this.stack.length == 0 ? this.node : this.stack[this.stack.length - 1];

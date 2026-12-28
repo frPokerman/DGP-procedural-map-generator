@@ -15,7 +15,11 @@ export class ObjectNode extends Node
         else
         {
             let property = this.addComponent(new PropertyNode());
-            property.add(token);
+            
+            var o = property.add(token);
+            while (o !== null)
+                o = o.open();
+
             return property;
         }
     }
